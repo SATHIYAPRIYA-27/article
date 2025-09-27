@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Insights Blog - Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Custom CSS -->
+    
+    <style>
+        /* Custom Styles */
+body {
+    font-family: Arial, sans-serif;
+    padding-top: 56px; /* Space for fixed navbar */
+    background-color: #f8f9fa;
+}
+
+.hero-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1500x500?text=Tech+Background') no-repeat center center;
+    background-size: cover;
+    min-height: 500px;
+    position: relative;
+}
+
+.hero-banner h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-banner p.lead {
+    font-size: 1.5rem;
+}
+
+/* Article Card Customizations */
+.card {
+    border: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #343a40;
+}
+
+.card-text {
+    color: #6c757d;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+footer {
+    background-color: #343a40 !important;
+}
+
+
+@media (max-width: 768px) {
+    .hero-banner h1 {
+        font-size: 2.5rem;
+    }
+    .hero-banner p.lead {
+        font-size: 1.2rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Tech Insights</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Articles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Banner Section -->
+        <section class="hero-banner d-flex align-items-center justify-content-center text-center text-white">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Unlocking the Future of Technology</h1>
+                <p class="lead">Dive deep into the latest trends, innovations, and insights.</p>
+                <button class="btn btn-primary btn-lg mt-3" id="exploreArticlesBtn">Explore Articles</button>
+            </div>
+        </section>
+
+        <!-- Articles Section -->
+        <section class="container my-5" id="articlesSection">
+            <h2 class="text-center mb-4">Latest Articles</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="articlesContainer">
+                <!-- Article cards will be injected here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p>&copy; 2023 Tech Insights. All rights reserved.</p>
+            <p>Made with <span style="color: #e25555;">&hearts;</span> First_Tea</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle (Popper included) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <!-- Custom JS -->
+
+
+
+
+
+
+
+    <script>
+     document.addEventListener('DOMContentLoaded', () => {
+    const articlesContainer = document.getElementById('articlesContainer');
+    const exploreArticlesBtn = document.getElementById('exploreArticlesBtn');
+    const articlesSection = document.getElementById('articlesSection');
+
+    // Sample article data (you would typically fetch this from an API)
+    const articles = [
+        {
+            id: 1,
+            title: "The Future of AI in Everyday Life",
+            date: "October 26, 2023",
+            author: "Jane Doe",
+            shortDescription: "Explore how artificial intelligence is quietly integrating into our daily routines, from smart assistants to personalized recommendations.",
+            imageUrl: "https://via.placeholder.com/400x180?text=AI+Future",
+            isPublished: true
+        },
+        {
+            id: 2,
+            title: "Understanding Blockchain Technology",
+            date: "October 20, 2023",
+            author: "John Smith",
+            shortDescription: "Demystifying the distributed ledger: a beginner's guide to blockchain, cryptocurrencies, and its potential beyond finance.",
+            imageUrl: "https://via.placeholder.com/400x180?text=Blockchain",
+            isPublished: true
+        },
+        {
+            id: 3,
+            title: "Web Development Trends for 2024",
+            date: "October 15, 2023",
+            author: "Alice Johnson",
+            shortDescription: "Stay ahead of the curve with insights into the emerging technologies and frameworks shaping the future of web development.",
+            imageUrl: "https://via.placeholder.com/400x180?text=Web+Trends",
+            isPublished: true
+        },
+        {
+            id: 4,
+            title: "Cybersecurity Best Practices for Remote Work",
+            date: "October 10, 2023",
+            author: "Bob Williams",
+            shortDescription: "Protecting your data and privacy in a remote-first world. Essential tips for individuals and organizations.",
+            imageUrl: "https://via.placeholder.com/400x180?text=Cybersecurity",
+            isPublished: true
+        },
+        {
+            id: 5,
+            title: "The Rise of Quantum Computing",
+            date: "October 5, 2023",
+            author: "Charlie Brown",
+            shortDescription: "An introduction to the revolutionary field of quantum computing and its potential to solve previously intractable problems.",
+            imageUrl: "https://via.placeholder.com/400x180?text=Quantum",
+            isPublished: true
+        },
+        {
+            id: 6,
+            title: "Optimizing Performance in JavaScript Applications",
+            date: "September 28, 2023",
+            author: "Diana Prince",
+            shortDescription: "Tips and tricks to make your JavaScript applications run faster and more efficiently.",
+            imageUrl: "https://via.placeholder.com/400x180?text=JS+Optimisation",
+            isPublished: true
+        }
+    ];
+
+    function createArticleCard(article) {
+        // Create the column div (Bootstrap grid)
+        const colDiv = document.createElement('div');
+        colDiv.className = 'col';
+
+        // Create the card div
+        const cardDiv = document.createElement('div');
+        cardDiv.className = 'card h-100'; // h-100 makes cards equal height
+
+        // Create the image
+        const img = document.createElement('img');
+        img.src = article.imageUrl;
+        img.className = 'card-img-top';
+        img.alt = article.title;
+
+        // Create the card body
+        const cardBody = document.createElement('div');
+        cardBody.className = 'card-body';
+
+        // Create the card title
+        const cardTitle = document.createElement('h5');
+        cardTitle.className = 'card-title';
+        cardTitle.textContent = article.title;
+
+        // Create the card date/author
+        const cardSubtitle = document.createElement('h6');
+        cardSubtitle.className = 'card-subtitle mb-2 text-muted';
+        cardSubtitle.textContent = `${article.author} | ${article.date}`;
+
+        // Create the card text (short description)
+        const cardText = document.createElement('p');
+        cardText.className = 'card-text';
+        cardText.textContent = article.shortDescription;
+
+        // Create the "Read More" link
+        const readMoreLink = document.createElement('a');
+        readMoreLink.href = `#article-${article.id}`; // Link to a specific article page (placeholder)
+        readMoreLink.className = 'btn btn-sm btn-outline-primary';
+        readMoreLink.textContent = 'Read More';
+
+        // Append elements to card body
+        cardBody.appendChild(cardTitle);
+        cardBody.appendChild(cardSubtitle);
+        cardBody.appendChild(cardText);
+        cardBody.appendChild(readMoreLink);
+
+        // Append image and card body to card
+        cardDiv.appendChild(img);
+        cardDiv.appendChild(cardBody);
+
+        // Append card to column
+        colDiv.appendChild(cardDiv);
+
+        return colDiv;
+    }
+
+    // Loop through articles and add to the DOM
+    articles.forEach(article => {
+        if (article.isPublished) { // Check if article is published
+            const card = createArticleCard(article);
+            articlesContainer.appendChild(card);
+        }
+    });
+
+    // Smooth scroll to articles section on button click
+    exploreArticlesBtn.addEventListener('click', () => {
+        articlesSection.scrollIntoView({ behavior: 'smooth' });
+    });
+});   
+    </script>
+</body>
+</html>
